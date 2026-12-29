@@ -25,6 +25,9 @@ A modern, cross-platform mobile banking application for **Android** and **iOS**,
 - **.NET 9 Web API** — handles user registration, authentication, and authorization (JWT)
 
 ## Preview images of app
-| Preview 1 | Preview 2 | Preview 3 |
-| :---: | :---: | :---: | :---: |
-| <img src="media/preview1.jpg" alt="Bank app preview1" width="220" /> | <img src="media/preview2.jpg" alt="Banp app preview2" width="220" /> | <img src="media/preview3.jpg" alt="Bank app preview3" width="220" /> | <img src="media/preview4.jpeg" alt="Bank app preview4" width="220" /> |
+
+| Preview 1 | Preview 2 |
+| :---: | :---: |
+| <img src="media/preview1.jpg" alt="Bank app preview 1" width="220" /> | <img src="media/preview2.jpg" alt="Bank app preview 2" width="220" /> |
+| **Preview 3** | **Preview 4** |
+| <img src="media/preview3.jpg" alt="Bank app preview 3" width="220" /> | <img src="media/preview4.jpeg" alt="Bank app preview 4" width="220" /> |
