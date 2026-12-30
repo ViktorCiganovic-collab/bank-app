@@ -28,6 +28,6 @@ A modern, cross-platform mobile banking application for **Android** and **iOS**,
 
 | Preview 1 | Preview 2 |
 | :---: | :---: |
-| <img src="media/preview1.jpg" alt="Bank app preview 1" width="220" /> | <img src="media/Preview5.jpeg" alt="Bank app preview 2" width="220" /> |
+| <img src="media/preview1.jpg" alt="Bank app preview 1" width="220" /> | <img src="media/preview5.webp" alt="Bank app preview 2" width="220" /> |
 | **Preview 3** | **Preview 4** |
 | <img src="media/preview3.jpg" alt="Bank app preview 3" width="220" /> | <img src="media/preview4.jpg" alt="Bank app preview 4" width="220" /> |

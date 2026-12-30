@@ -157,7 +157,7 @@ const formattedBalance = hasBalance
       <View style={styles.overlay}>
         <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
           <Text style={styles.headerTitle}>Account: NORDKR{accountNumber}</Text>
-          <Text style={{color: 'white', marginTop: 12, marginBottom: 12}}>Available amount: {formattedBalance} SEK</Text>
+          <Text style={{color: 'white', marginTop: 12, marginBottom: 12}}>Available amount: {formattedBalance}</Text>
 
           {loading ? (
             <ActivityIndicator color="#FFFFFF" style={{ marginTop: 32 }} />
