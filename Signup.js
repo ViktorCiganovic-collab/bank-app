@@ -78,7 +78,7 @@ const handleRegister = async () => {
 
       <TextInput value={email} onChangeText={setEmail} style={styles.inputs} placeholder='Enter your email..' />
 
-      <TextInput value={password} onChangeText={setPassword} style={styles.inputs} placeholder='Enter a password at least 8 characters..' />
+      <TextInput value={password} onChangeText={setPassword} secureTextEntry style={styles.inputs} placeholder='Enter a password at least 8 characters..' />
 
       <TextInput value={phone} onChangeText={setPhone} style={styles.inputs} placeholder='Enter your phone number' />
 

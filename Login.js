@@ -6,6 +6,8 @@ import axios from 'axios';
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import * as SecureStore from 'expo-secure-store';
+import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
+
 
 export default function LoginScreen() {
 const { height, width } = useWindowDimensions();
@@ -13,6 +15,7 @@ const [loading, setLoading] = useState(false);
 const [error, setError] = useState(false);
 const [email, setEmail] = useState('');
 const [password, setPassword] = useState('');
+const [showPassword, setShowPassword] = useState(false);
 const navigation = useNavigation();
 
 const submitLogin = async () => {
@@ -92,25 +95,61 @@ const submitLogin = async () => {
 
   return (
     <ImageBackground
-    source={require('./media/signup-bg.jpeg')}
-    resizeMode='cover'
-    style={{flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12}}
+      source={require('./media/signup-bg.jpeg')}
+      resizeMode="cover"
+      style={styles.background}
     >
       <Text style={styles.heading}>Login</Text>
 
-    <View style={styles.buttonsarea}>
-      <TextInput style={styles.inputs} placeholder='Email...' value={email} onChangeText={setEmail}></TextInput>
+      <View style={styles.buttonsarea}>
+        <TextInput
+          style={styles.inputs}
+          placeholder="Email..."
+          placeholderTextColor="#64748b"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
 
-      <TextInput style={styles.inputs} placeholder='Password...' value={password} onChangeText={setPassword}></TextInput>
+        <View style={styles.passwordBox}>
+          <TextInput
+            style={styles.passwordInput}
+            placeholder="Password..."
+            placeholderTextColor="#64748b"
+            value={password}
+            onChangeText={setPassword}
+            autoCorrect={false}
+            autoCapitalize="none"
+            autoComplete="current-password"
+            textContentType="password"
+            secureTextEntry={!showPassword}
+          />
+          <Pressable
+            onPress={() => setShowPassword((prev) => !prev)}
+            hitSlop={10}
+            style={styles.eyeButton}
+            accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+          >
+            <Ionicons
+              name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+              size={22}
+              color="#64748b"
+            />
+          </Pressable>
+        </View>
 
-      {loading ? (<ActivityIndicator />) : (<Pressable onPress={submitLogin} style={styles.button}  disabled={loading}>
-              <Text style={styles.text}>Sign in</Text>
-            </Pressable>)}
-        
-      {error && <Text style={{color: 'red', textAlign: 'center'}}>{error}</Text>}
+        {loading ? (
+          <ActivityIndicator color="#ffffff" />
+        ) : (
+          <Pressable onPress={submitLogin} style={styles.button} disabled={loading}>
+            <Text style={styles.text}>Sign in</Text>
+          </Pressable>
+        )}
 
-      
-    </View>    
+        {error ? <Text style={styles.errorText}>{error}</Text> : null}
+      </View>
     </ImageBackground>
   );
 }
@@ -124,20 +163,26 @@ const Stack = createStackNavigator();
 </NavigationContainer>
 
 const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 12,
+  },
   heading: {
-    color: "white",
+    color: 'white',
     fontSize: 22,
     backgroundColor: 'rgba(18,24,30, 0.84)',
     padding: 9,
     borderRadius: 12,
     width: 280,
-    textAlign: "center"
+    textAlign: 'center',
   },
   buttonsarea: {
-  flexDirection: 'column',
-  justifyContent: 'center',
-  alignItems: 'center',
-  gap: 12
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 12,
   },
   inputs: {
     backgroundColor: 'rgba(255, 255, 255, 0.84)',
@@ -150,11 +195,49 @@ const styles = StyleSheet.create({
     fontSize: 16,
     width: 280,
   },
-  text: {
-    color: "white",
-    backgroundColor: 'rgba(18,24,30, 0.84)',
-    padding: 20,
+  passwordBox: {
+    width: 280,
+    height: 52,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.84)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.24)',
     borderRadius: 12,
-  }
- 
+    paddingLeft: 16,
+    paddingRight: 10,
+    overflow: 'hidden',
+  },
+  passwordInput: {
+    flex: 1,
+    height: '100%',
+    color: 'black',
+    fontSize: 16,
+    padding: 0,
+    margin: 0,
+  },
+  eyeButton: {
+    width: 36,
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  button: {
+    width: 280,
+  },
+  text: {
+    color: 'white',
+    backgroundColor: 'rgba(18,24,30, 0.84)',
+    padding: 18,
+    borderRadius: 12,
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  errorText: {
+    color: '#fca5a5',
+    textAlign: 'center',
+    width: 280,
+    fontSize: 14,
+  },
 });

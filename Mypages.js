@@ -16,6 +16,15 @@ const [accounts, setAccounts] = useState([]);
 const [balance, setBalance] = useState(0);
 const { height, width } = useWindowDimensions();
 
+const formatAmount = (value) => {
+  const num = Number(value ?? 0);
+  if (!Number.isFinite(num)) return '0,00';
+  return new Intl.NumberFormat('sv-SE', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(num);
+};
+
 useEffect(() => {
     let isMounted = true;
     const controller = new AbortController();
@@ -61,7 +70,7 @@ useEffect(() => {
     >
 
       <Text style={styles.heading}>Available balance</Text>
-      {accounts.length > 0 ? (<Text style={{fontSize: 30, fontWeight: 800 , color: 'rgb(185, 28, 28)'}}>{balance} SEK</Text>) : <Text>0 SEK</Text>}
+      {accounts.length > 0 ? (<Text style={{fontSize: 30, fontWeight: 800 , color: 'rgb(185, 28, 28)'}}>{formatAmount(balance)} SEK</Text>) : <Text>0 SEK</Text>}
       <Text style={styles.paragraph}>All accounts</Text>
 
       <View style={styles.options}>
@@ -95,7 +104,7 @@ useEffect(() => {
         accounts.map((account) => (
           <View key={account.id ?? account.accountNumber} style={styles.accountRow}>
             <Text style={styles.accountNumber}>NORDKR{account.accountNumber}</Text>
-            <Text style={styles.accountBalance}>{account.balance} SEK</Text>
+            <Text style={styles.accountBalance}>{formatAmount(account.balance)} SEK</Text>
           </View>
         ))
       ) : (
