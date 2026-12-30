@@ -1,4 +1,4 @@
-import {View, StyleSheet, Text, ImageBackground, useWindowDimensions} from 'react-native';
+import {View, StyleSheet, Text, ImageBackground, useWindowDimensions, Pressable} from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import FinancesScreen from './Finances';
@@ -7,6 +7,7 @@ import SettingsScreen from './Settings';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
+import { useNavigation } from '@react-navigation/native';
 
 const Tab = createBottomTabNavigator();
 const API_BASE_URL = 'http://192.168.0.3:5153';
@@ -15,6 +16,7 @@ function MyPagesHome() {
 const [accounts, setAccounts] = useState([]);
 const [balance, setBalance] = useState(0);
 const { height, width } = useWindowDimensions();
+const navigation = useNavigation();
 
 const formatAmount = (value) => {
   const num = Number(value ?? 0);
@@ -96,16 +98,25 @@ useEffect(() => {
   </View>
 </View>
 
-      <View style={{flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' , marginTop: 15, width: 300}}><Text style={{color: 'rgb(185, 28, 28)', fontWeight: '600', fontSize: 16}}>My accounts</Text>
+      <View style={{flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' , marginTop: 15, width: 320}}><Text style={{color: 'rgb(185, 28, 28)', fontWeight: '600', fontSize: 16}}>My accounts</Text>
       <Ionicons name="chevron-forward" size={30} color="rgb(185, 28, 28)" />
       </View>
 
             {accounts.length > 0 ? (
         accounts.map((account) => (
-          <View key={account.id ?? account.accountNumber} style={styles.accountRow}>
+          <Pressable key={account.id ?? account.accountNumber} style={styles.accountRow} onPress={() =>
+    navigation.navigate('TransactionPages', {
+      accountId: account.id,
+      accountNumber: account.accountNumber,
+    })
+  }>
+                         
             <Text style={styles.accountNumber}>NORDKR{account.accountNumber}</Text>
             <Text style={styles.accountBalance}>{formatAmount(account.balance)} SEK</Text>
-          </View>
+        
+          </Pressable>
+         
+
         ))
       ) : (
         <Text style={styles.emptyText}>No accounts found</Text>

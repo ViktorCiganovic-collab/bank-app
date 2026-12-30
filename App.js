@@ -5,6 +5,7 @@ import { CardStyleInterpolators, createStackNavigator } from '@react-navigation/
 import LoginScreen from './Login';
 import SignupScreen from './Signup';
 import Mypages from './Mypages';
+import TransactionPages from './TransactionPages';
 import { Ionicons } from '@expo/vector-icons';
 
 const Stack = createStackNavigator();
@@ -42,6 +43,7 @@ export default function App() {
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Signup" component={SignupScreen} />
       <Stack.Screen name="MyPages" component={Mypages} />
+      <Stack.Screen name="TransactionPages" component={TransactionPages} />
     </Stack.Navigator>
   </NavigationContainer>
   );
